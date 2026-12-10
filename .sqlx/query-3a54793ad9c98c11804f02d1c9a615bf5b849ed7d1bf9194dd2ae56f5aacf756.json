@@ -1,0 +1,49 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT\n             (SELECT COUNT(*) FROM todos WHERE chat_id = ?2) AS \"todos!: i64\",\n             (SELECT COUNT(*) FROM shopping_items WHERE chat_id = ?2) AS \"shopping!: i64\",\n             (SELECT COALESCE(SUM(points), 0) FROM points WHERE user_id = ?1) AS \"points!: i64\",\n             (SELECT COUNT(*) FROM prayer_log\n              WHERE user_id = ?1 AND prayer_date < ?3) AS \"prayers!: i64\",\n             (SELECT COUNT(*) FROM jot_entries WHERE user_id = ?1) AS \"jot_entries!: i64\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "todos!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "shopping!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "points!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "prayers!: i64",
+        "ordinal": 3,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "jot_entries!: i64",
+        "ordinal": 4,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "3a54793ad9c98c11804f02d1c9a615bf5b849ed7d1bf9194dd2ae56f5aacf756"
+}

@@ -24,6 +24,9 @@ Jot (J1–J5), an opt-in log of what you've done, prompted every few hours
 in a DM, was brought forward too and is built. It's tracked in GitHub
 Projects (issues #47–#51, label `area:jot`), not in a `docs/roadmap/`
 file; its line in the roadmap index points there.
+`/reset` (start over in a group or a DM, after `/reset confirm`) was
+added at the owner's request too and is built; it has a line in the
+roadmap index but no `docs/roadmap/` file.
 The admin dashboard (React, in `web/`) is also
 at the owner's request, and has its own file in the roadmap. It isn't the
 family-facing dashboard in Phase 3, which is still later.

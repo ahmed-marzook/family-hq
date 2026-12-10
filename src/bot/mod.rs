@@ -30,6 +30,7 @@ use crate::repo::messages::ListKind;
 use crate::repo::push::Subscription;
 use crate::repo::settings as stored;
 use crate::repo::users::User;
+use crate::reset;
 use crate::settings::commands::SettingsStep;
 use crate::settings::{self, Settings};
 use crate::shop;
@@ -307,6 +308,7 @@ async fn run_plain(
         | BotCommand::SharedLocation { .. }
         | BotCommand::Settings(_)
         | BotCommand::Push(_) => unreachable!("prepare gives this command its own step"),
+        BotCommand::Reset(command) => reset::command(conn, ctx, defaults, command).await?,
         BotCommand::Help(topic) => help::page(topic.as_deref()),
     };
     Ok(Outcome::Reply(text))

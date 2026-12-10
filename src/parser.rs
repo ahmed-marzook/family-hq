@@ -96,8 +96,23 @@ pub enum BotCommand {
     PointsHistory(PointsHistory),
     /// `/jot ...` or `+jot text`: the opt-in log of what you've done
     Jot(JotCommand),
+    /// `/reset`, `/reset confirm`, `/reset cancel`: start over, in a group
+    /// (its lists and points) or a DM (the sender's own data)
+    Reset(ResetCommand),
     /// `/help` (overview) or `/help shop` (one topic's page)
     Help(Option<String>),
+}
+
+/// The steps of `/reset`. Deliberately no short form (`/r`) and no
+/// one-step version: deleting is always two messages.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ResetCommand {
+    /// `/reset`: say what would be deleted, and wait for a confirmation
+    Ask,
+    /// `/reset confirm`
+    Confirm,
+    /// `/reset cancel`
+    Cancel,
 }
 
 /// What `/jot` and `+jot` ask for.
@@ -521,6 +536,12 @@ pub fn parse(text: &str) -> Option<BotCommand> {
             "on" => Some(BotCommand::Push(PushCommand::On)),
             "off" => Some(BotCommand::Push(PushCommand::Off)),
             "test" => Some(BotCommand::Push(PushCommand::Test)),
+            _ => None,
+        },
+        "/reset" => match rest.to_lowercase().as_str() {
+            "" => Some(BotCommand::Reset(ResetCommand::Ask)),
+            "confirm" | "yes" => Some(BotCommand::Reset(ResetCommand::Confirm)),
+            "cancel" | "no" | "stop" => Some(BotCommand::Reset(ResetCommand::Cancel)),
             _ => None,
         },
         // Any word after /help is a topic; `help::page` handles unknown ones.
@@ -1607,6 +1628,23 @@ mod tests {
         assert_eq!(view("/todo due"), filtered(TodoFilter::Due));
         assert_eq!(view("/todo HIGH"), filtered(TodoFilter::High));
         assert_eq!(view("/todo due soon"), None, "two words isn't a name");
+    }
+
+    #[test]
+    fn reset_commands() {
+        let reset = |c| Some(BotCommand::Reset(c));
+        assert_eq!(parse("/reset"), reset(ResetCommand::Ask));
+        assert_eq!(parse("  /RESET  "), reset(ResetCommand::Ask));
+        assert_eq!(parse("/reset confirm"), reset(ResetCommand::Confirm));
+        assert_eq!(parse("/reset Yes"), reset(ResetCommand::Confirm));
+        assert_eq!(parse("/reset cancel"), reset(ResetCommand::Cancel));
+        assert_eq!(parse("/reset no"), reset(ResetCommand::Cancel));
+        assert_eq!(parse("/reset stop"), reset(ResetCommand::Cancel));
+        // Anything else isn't a reset, and there's no short form.
+        assert_eq!(parse("/reset everything"), None);
+        assert_eq!(parse("/reset confirm now"), None);
+        assert_eq!(parse("/r"), None);
+        assert_eq!(parse("reset"), None);
     }
 
     #[test]
