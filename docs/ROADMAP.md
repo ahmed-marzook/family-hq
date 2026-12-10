@@ -31,6 +31,10 @@ family for at least two weeks**. The admin dashboard is outside this rule.
   `+jot`, prompts and replies), J2 (`/jot today`, `/jot week`, the end-of-day summary), J3 (skip after a recent entry, prayer-aware, `skip`, `-days`, `/jot pause`), J4 (points, the `/points` Jot line, admin counts only, cleanup; values in [roadmap/points.md](roadmap/points.md)) and J5 (share your own `/jot today` or `/jot week` in a group, never anyone else's) built, so J1–J5 are done; tracked in GitHub Projects, issues
   [#47](https://github.com/ahmed-marzook/family-hq/issues/47) onward, no
   file in `roadmap/`
+- **`/reset`**: added at the owner's request, outside the phases; start
+  over in a group (its lists and points) or a DM (your own lists, points,
+  prayer history and Jot), only after `/reset confirm` within 5 minutes.
+  Settings stay. Done (0.27.0), no file in `roadmap/`
 
 ## Next
 

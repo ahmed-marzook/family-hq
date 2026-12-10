@@ -23,6 +23,7 @@ use crate::bot::emoji::{CLEARED as RESET, PROBLEM};
 use crate::bot::{Context, my_settings};
 use crate::error::AppError;
 use crate::parser::ResetCommand;
+use crate::points::STAR;
 use crate::repo::reset::{self as stored, Counts};
 use crate::settings::Settings;
 
@@ -122,7 +123,7 @@ pub fn ask_text(is_group: bool, counts: &Counts) -> String {
              This deletes, for everyone here:\n\
              • the todo list ({todos}, done or not)\n\
              • the shopping list ({shopping})\n\
-             • every point earned in this group ({points} ⭐), so the leaderboard starts again from 0\n\
+             • every point earned in this group ({points} {STAR}), so the leaderboard starts again from 0\n\
              \n\
              The group's settings, prayer reminders and reports stay, and so does \
              everything in your own chats with me.",
@@ -135,7 +136,7 @@ pub fn ask_text(is_group: bool, counts: &Counts) -> String {
             "{WARNING} *Reset your data?*\n\
              This deletes:\n\
              • your todo list here ({todos}, done or not) and shopping list here ({shopping})\n\
-             • all your points ({points} ⭐), from every chat, groups too, with your levels and personal bests\n\
+             • all your points ({points} {STAR}), from every chat, groups too, with your levels and personal bests\n\
              • your prayer history ({prayers}), apart from the last couple of days\n\
              • your Jot entries ({jot})\n\
              \n\
@@ -158,7 +159,7 @@ pub fn ask_text(is_group: bool, counts: &Counts) -> String {
 pub fn done_text(is_group: bool, counts: &Counts) -> String {
     if is_group {
         format!(
-            "{RESET} Done: this group is reset. Deleted {todos}, {shopping} and {points} ⭐. \
+            "{RESET} Done: this group is reset. Deleted {todos}, {shopping} and {points} {STAR}. \
              The leaderboard starts again from 0.",
             todos = count(counts.todos, "todo", "todos"),
             shopping = count(counts.shopping, "shopping item", "shopping items"),
@@ -166,7 +167,7 @@ pub fn done_text(is_group: bool, counts: &Counts) -> String {
         )
     } else {
         format!(
-            "{RESET} Done: your data is reset. Deleted {todos}, {shopping}, {points} ⭐, \
+            "{RESET} Done: your data is reset. Deleted {todos}, {shopping}, {points} {STAR}, \
              {prayers} and {jot}. Your settings are as they were.",
             todos = count(counts.todos, "todo", "todos"),
             shopping = count(counts.shopping, "shopping item", "shopping items"),
@@ -380,7 +381,7 @@ mod tests {
         let group = ask_text(true, &counts);
         assert!(group.contains("1 todo,"), "{group}");
         assert!(group.contains("(2 items)"), "{group}");
-        assert!(group.contains("40 ⭐"), "{group}");
+        assert!(group.contains(&format!("40 {STAR}")), "{group}");
         assert!(
             group.contains("`/reset confirm` within 5 minutes"),
             "{group}"
@@ -421,7 +422,7 @@ mod tests {
         let ask = run(&mut conn, &bilal, ResetCommand::Ask).await;
         assert!(ask.contains("2 todos"), "{ask}");
         assert!(ask.contains("(1 item)"), "{ask}");
-        assert!(ask.contains("5 ⭐"), "{ask}");
+        assert!(ask.contains(&format!("5 {STAR}")), "{ask}");
         // Asking alone deletes nothing.
         assert_eq!(all(&mut conn, "todos").await, 3);
 
@@ -463,7 +464,7 @@ mod tests {
         let ask = run(&mut conn, &bilal, ResetCommand::Ask).await;
         assert!(ask.contains("1 todo,"), "{ask}");
         assert!(ask.contains("(2 items)"), "{ask}");
-        assert!(ask.contains("4 ⭐"), "{ask}");
+        assert!(ask.contains(&format!("4 {STAR}")), "{ask}");
         assert!(ask.contains("(1 prayer)"), "{ask}");
         let done = run(&mut conn, &bilal, ResetCommand::Confirm).await;
         assert!(done.contains("your data is reset"), "{done}");
