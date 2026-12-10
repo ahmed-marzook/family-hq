@@ -1,0 +1,35 @@
+{
+  "db_name": "SQLite",
+  "query": "SELECT\n             (SELECT COUNT(*) FROM todos WHERE chat_id = ?1) AS \"todos!: i64\",\n             (SELECT COUNT(*) FROM shopping_items WHERE chat_id = ?1) AS \"shopping!: i64\",\n             (SELECT COALESCE(SUM(points), 0) FROM points WHERE chat_id = ?1) AS \"points!: i64\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "todos!: i64",
+        "ordinal": 0,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "shopping!: i64",
+        "ordinal": 1,
+        "type_info": "Integer",
+        "origin": "Expression"
+      },
+      {
+        "name": "points!: i64",
+        "ordinal": 2,
+        "type_info": "Integer",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Right": 1
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "0699abec07c018ccd24227e780232c774ed83ce6366934006643bf7f344f6028"
+}

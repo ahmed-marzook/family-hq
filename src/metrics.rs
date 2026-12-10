@@ -11,8 +11,8 @@ use chrono_tz::Tz;
 
 use crate::help;
 use crate::parser::{
-    BotCommand, Got, JotCommand, PointsHistory, PushCommand, ReplyCommand, SettingsCommand,
-    TodoFilter, TodoView, Toggle,
+    BotCommand, Got, JotCommand, PointsHistory, PushCommand, ReplyCommand, ResetCommand,
+    SettingsCommand, TodoFilter, TodoView, Toggle,
 };
 use crate::person::Assignee;
 use crate::repo::messages::ListKind;
@@ -244,6 +244,14 @@ pub fn command(command: &BotCommand) -> Event {
             }),
         ),
         BotCommand::SharedLocation { .. } => event("settings.location", None),
+        BotCommand::Reset(command) => event(
+            "reset",
+            Some(match command {
+                ResetCommand::Ask => "ask",
+                ResetCommand::Confirm => "confirm",
+                ResetCommand::Cancel => "cancel",
+            }),
+        ),
         // The topic as `/help` understood it, so a typo isn't stored.
         BotCommand::Help(topic) => event(
             "help",

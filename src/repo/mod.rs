@@ -24,6 +24,7 @@ pub mod prayers;
 pub mod push;
 pub mod reminders;
 pub mod reports;
+pub mod reset;
 pub mod settings;
 pub mod shop;
 pub mod todo_reminders;

@@ -45,6 +45,8 @@ For the full page on a topic, with examples:
 
 I react 👍 to every command I understand. No reaction means I didn't recognise it.
 
+⚠️ *Start over*: `/reset` in a group clears its lists and points; with me directly, it clears your own lists, points, prayer history and Jot. Settings stay. I'll show what goes and wait for `/reset confirm` first.
+
 🧹 If you stop using me for a while, your private lists and settings may be cleared: I'll message you a few days before, and anything you send keeps them. A group nobody uses me in gets a warning too, then I leave it.";
 
 const SHOP: &str = "🛒 *Help: shopping list*

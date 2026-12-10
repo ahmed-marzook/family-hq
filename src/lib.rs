@@ -32,6 +32,7 @@ mod push;
 pub mod reminders;
 mod repo;
 mod reports;
+mod reset;
 pub mod routes;
 mod settings;
 mod shop;

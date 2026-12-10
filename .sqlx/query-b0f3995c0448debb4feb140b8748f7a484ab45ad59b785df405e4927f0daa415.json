@@ -1,0 +1,26 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM reset_requests WHERE chat_id = ? AND user_id = ?\n           RETURNING requested_at AS \"requested_at: DateTime<Utc>\"",
+  "describe": {
+    "columns": [
+      {
+        "name": "requested_at: DateTime<Utc>",
+        "ordinal": 0,
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "reset_requests",
+            "name": "requested_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b0f3995c0448debb4feb140b8748f7a484ab45ad59b785df405e4927f0daa415"
+}

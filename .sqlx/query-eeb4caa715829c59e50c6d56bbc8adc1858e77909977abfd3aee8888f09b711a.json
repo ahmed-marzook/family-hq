@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "INSERT INTO reset_requests (chat_id, user_id, requested_at) VALUES (?, ?, ?)\n         ON CONFLICT (chat_id, user_id) DO UPDATE SET requested_at = excluded.requested_at",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 3
+    },
+    "nullable": []
+  },
+  "hash": "eeb4caa715829c59e50c6d56bbc8adc1858e77909977abfd3aee8888f09b711a"
+}

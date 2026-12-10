@@ -1,0 +1,12 @@
+{
+  "db_name": "SQLite",
+  "query": "DELETE FROM prayer_log WHERE user_id = ? AND prayer_date < ?",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Right": 2
+    },
+    "nullable": []
+  },
+  "hash": "ea684987e649e3689ca3fb88b1ac954c9ce055eb070b6dc5fcdf8856bc3c934d"
+}

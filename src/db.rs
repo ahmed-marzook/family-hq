@@ -296,6 +296,7 @@ mod tests {
                 "reminders",
                 "report_settings",
                 "reports_sent",
+                "reset_requests",
                 "shopping_items",
                 "todo_reminders",
                 "todos",
